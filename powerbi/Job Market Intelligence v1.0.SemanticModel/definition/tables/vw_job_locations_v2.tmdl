@@ -71,3 +71,4 @@ table vw_job_locations_v2
 				    Source
 
 	annotation PBI_ResultType = Table
+

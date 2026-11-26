@@ -2,7 +2,7 @@ table _Measures
 	lineageTag: c0c09078-0f8b-4940-8653-357c67254dfa
 
 	measure 'Active Jobs' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -19,19 +19,19 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Unique Jobs' =
-
+			
 			DISTINCTCOUNT(vw_job_snapshots_v2[job_id])
 		formatString: 0
 		lineageTag: 008aa9ce-e938-4388-b34f-b07be24aad48
 
 	measure 'Unique Skills' =
-
+			
 			DISTINCTCOUNT(vw_job_skills_v2[skill_name])
 		formatString: 0
 		lineageTag: c1e70db5-ae15-4383-a019-ade1dc28204c
 
 	measure 'Top 5 Skills' =
-
+			
 			VAR SkillRank =
 			    RANKX(
 			        ALLSELECTED(vw_job_skills_v2[skill_name]),
@@ -49,8 +49,8 @@ table _Measures
 		lineageTag: c48a6cae-5b00-4c17-8aa2-bbb2a829d985
 
 	measure 'Report Data On' =
-
-
+			
+			
 			FORMAT(
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -62,7 +62,7 @@ table _Measures
 		lineageTag: 3bfcead1-345a-4d41-8479-02e3f842be7f
 
 	measure Last_day_unique_jobs =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -84,7 +84,7 @@ table _Measures
 		lineageTag: e31a038a-c444-4549-94a9-8e2fcf9648df
 
 	measure 'Jobs Change % vs Previous Snapshot' =
-
+			
 			DIVIDE(
 			    [Active Jobs] - [Last_day_unique_jobs],
 			    [Last_day_unique_jobs]
@@ -93,7 +93,7 @@ table _Measures
 		lineageTag: 8c3250d5-ecbf-478f-bedc-0b8b1383c1b6
 
 	measure 'New Jobs vs Previous Snapshot' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -123,7 +123,7 @@ table _Measures
 		lineageTag: a1ee2b44-c202-4cd4-953e-904f54b093b0
 
 	measure 'Job Postings with Skill' =
-
+			
 			DISTINCTCOUNT(vw_job_skills_v2[job_id])
 		formatString: 0
 		lineageTag: ab31b3fc-ff7b-4428-8b16-d545cff23ab8
@@ -131,7 +131,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Active Jobs with Skill' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -148,7 +148,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Daily Active Jobs' =
-
+			
 			DISTINCTCOUNT(vw_job_snapshots_v2[job_id])
 		formatString: #,0
 		lineageTag: 76ad71d6-5f9c-41c2-86a9-aea5a29b4431
@@ -156,7 +156,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Top 8 Skills' =
-
+			
 			VAR SkillRank =
 			    RANKX(
 			        ALLSELECTED(vw_job_skills_v2[skill_name]),
@@ -176,7 +176,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Top 6 Categories' =
-
+			
 			VAR CatRank =
 			    RANKX(
 			        ALLSELECTED(vw_job_snapshots_v2[category]),
@@ -193,7 +193,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Active Remote Jobs' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -211,13 +211,13 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Active Remote %' =
-
+			
 			DIVIDE([Active Remote Jobs], [Active Jobs])
 		formatString: 0.0%
 		lineageTag: 6037bbd4-4209-4177-b67a-c18cbbc02839
 
 	measure 'Active Jobs By Remote Status' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -234,7 +234,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Disappeared Jobs vs Previous Snapshot' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -266,7 +266,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Net Job Change vs Previous Snapshot' =
-
+			
 			[New Jobs vs Previous Snapshot] - [Disappeared Jobs vs Previous Snapshot]
 		formatString: +#,0;-#,0;0
 		lineageTag: d820929a-3cb4-4b33-b462-ca2baef5a2ea
@@ -274,7 +274,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Matching Active Jobs' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -291,7 +291,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Matching Remote Opportunities %' =
-
+			
 			VAR TotalInScope =
 			    CALCULATE(
 			        [Matching Active Jobs],
@@ -309,7 +309,7 @@ table _Measures
 		lineageTag: 9035865b-8852-441f-85bb-ab8eba8b6f83
 
 	measure 'Median Monthly Salary (PLN)' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -346,7 +346,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Salary Disclosed Jobs Count' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -370,13 +370,13 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Salary Disclosure %' =
-
+			
 			DIVIDE([Salary Disclosed Jobs Count], [Matching Active Jobs])
 		formatString: 0.0%
 		lineageTag: e70a4bf5-6da3-4724-a0f1-146d9b978eab
 
 	measure 'Median Salary From' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -399,7 +399,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Median Salary To' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -422,7 +422,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Top 10 Active Skills' =
-
+			
 			VAR SkillRank =
 			    RANKX(
 			        ALLSELECTED(vw_job_skills_v2[skill_name]),
@@ -439,7 +439,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Top 8 Active Skills' =
-
+			
 			VAR SkillRank =
 			    RANKX(
 			        ALLSELECTED(vw_job_skills_v2[skill_name]),
@@ -456,13 +456,13 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Skill Share of Active Jobs %' =
-
+			
 			DIVIDE([Active Jobs with Skill], [Matching Active Jobs])
 		formatString: 0.0%
 		lineageTag: 4f31fb89-92b6-4cd2-9383-6437d0aa545c
 
 	measure 'Active Jobs by Location' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -479,7 +479,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Top 8 Locations' =
-
+			
 			VAR LocRank =
 			    RANKX(
 			        ALLSELECTED(vw_job_locations_v2[location_name]),
@@ -496,7 +496,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Is Latest Snapshot' =
-
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX(vw_job_snapshots_v2[snapshot_date]),
@@ -526,3 +526,4 @@ table _Measures
 		source = DATATABLE("Placeholder", STRING, {{"temp"}})
 
 	annotation PBI_Id = 4205b41088f642fe8f9181044741d963
+

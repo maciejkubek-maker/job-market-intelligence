@@ -115,3 +115,4 @@ table DateTableTemplate_f595d773-0b3a-4865-9899-55821601c781
 	annotation __PBI_TemplateDateTable = true
 
 	annotation DefaultItem = DateHierarchy
+

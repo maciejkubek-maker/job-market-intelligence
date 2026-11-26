@@ -79,3 +79,4 @@ table vw_job_skills_v2
 				    Source
 
 	annotation PBI_ResultType = Table
+

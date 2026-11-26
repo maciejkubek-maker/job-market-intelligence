@@ -113,3 +113,4 @@ table LocalDateTable_d428570e-7ed9-4f16-8df5-0cd5502b6931
 		source = Calendar(Date(Year(MIN('vw_job_locations_v2'[snapshot_date])), 1, 1), Date(Year(MAX('vw_job_locations_v2'[snapshot_date])), 12, 31))
 
 	annotation __PBI_LocalDateTable = true
+

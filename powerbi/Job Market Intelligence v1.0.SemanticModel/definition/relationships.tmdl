@@ -20,3 +20,4 @@ relationship AutoDetected_d15e08bb-3b9f-4a5a-9d4b-7a8ad8d70e8e
 relationship 595ba28f-b9f7-be5b-90c8-e7a6f8878604
 	fromColumn: vw_job_snapshots_v2.job_snapshot_key
 	toColumn: vw_job_locations_v2.job_snapshot_key
+
